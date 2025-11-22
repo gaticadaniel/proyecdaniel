@@ -1,0 +1,467 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+ <meta charset="utf-8" />
+
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+ <title>Tutorial: Tablas en HTML — Ejemplos y explicación</title>
+
+ <style>
+
+  /* Estilos generales para que las tablas se vean bien */
+
+  body{font-family:system-ui,Segoe UI,Roboto,Arial;line-height:1.5;margin:24px;color:#111}
+
+  h1,h2{margin:12px 0}
+
+  .example{border:1px solid #e1e1e1;padding:16px;border-radius:8px;margin-bottom:20px;background:#fbfbfb}
+
+  table{border-collapse:collapse;width:100%;max-width:100%;margin-top:12px}
+
+  th,td{border:1px solid #cfcfcf;padding:8px;text-align:left}
+
+  th{background:#f0f0f8;font-weight:700}
+
+  caption{caption-side:top;text-align:left;font-weight:600;padding-bottom:6px}
+
+  /* Tabla responsive (envolver en .table-responsive) */
+
+  .table-responsive{overflow:auto}
+
+  /* Pequeños estilos para la tabla ordenable */
+
+  th.sortable{cursor:pointer;user-select:none}
+
+  th.sortable:after{content:' \2195';font-weight:400;color:#666;padding-left:6px}
+
+  th.sorted-asc:after{content:' \2191'}
+
+  th.sorted-desc:after{content:' \2193'}
+
+  /* Mejor lectura en pantallas pequeñas */
+
+  @media (max-width:520px){
+
+   th,td{padding:6px;font-size:14px}
+
+  }
+
+ </style>
+
+</head>
+
+<body>
+
+ <h1>Tutorial: Tablas en HTML</h1>
+
+ <p>En este archivo tienes ejemplos prácticos de cómo crear y mejorar tablas en HTML: estructura básica, cabeceras, caption, celdas combinadas, estilos, accesibilidad y una tabla ordenable con JavaScript.</p>
+
+
+
+ <section class="example">
+
+  <h2>1) Tabla básica</h2>
+
+  <p>La estructura mínima usa <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> y <code>&lt;td&gt;</code>.</p>
+
+  <table>
+
+   <caption>Lista de frutas</caption>
+
+   <thead>
+
+    <tr>
+
+     <th>Fruta</th>
+
+     <th>Color</th>
+
+     <th>Cantidad</th>
+
+    </tr>
+
+   </thead>
+
+   <tbody>
+
+    <tr>
+
+     <td>Manzana</td>
+
+     <td>Roja</td>
+
+     <td>12</td>
+
+    </tr>
+
+    <tr>
+
+     <td>Plátano</td>
+
+     <td>Amarillo</td>
+
+     <td>8</td>
+
+    </tr>
+
+    <tr>
+
+     <td>Kiwi</td>
+
+     <td>Verde</td>
+
+     <td>5</td>
+
+    </tr>
+
+   </tbody>
+
+  </table>
+
+ </section>
+
+
+
+ <section class="example">
+
+  <h2>2) Celdas combinadas (colspan / rowspan)</h2>
+
+  <p>Usa <code>colspan</code> para combinar columnas y <code>rowspan</code> para combinar filas.</p>
+
+  <table>
+
+   <caption>Ejemplo de combinación</caption>
+
+   <thead>
+
+    <tr>
+
+     <th>Producto</th>
+
+     <th>Detalle</th>
+
+     <th>Precio</th>
+
+    </tr>
+
+   </thead>
+
+   <tbody>
+
+    <tr>
+
+     <td rowspan="2">Camiseta</td>
+
+     <td>Talla S</td>
+
+     <td>$15</td>
+
+    </tr>
+
+    <tr>
+
+     <td>Talla M</td>
+
+     <td>$17</td>
+
+    </tr>
+
+    <tr>
+
+     <td>Pack</td>
+
+     <td colspan="2">Incluye 3 camisetas (descuento aplicado)</td>
+
+    </tr>
+
+   </tbody>
+
+  </table>
+
+ </section>
+
+
+
+ <section class="example">
+
+  <h2>3) Tabla responsiva</h2>
+
+  <p>Envuelve la tabla en un contenedor con <code>overflow:auto</code> para que no rompa el diseño en pantallas pequeñas.</p>
+
+  <div class="table-responsive">
+
+   <table>
+
+    <caption>Tabla ancha (ejemplo)</caption>
+
+    <thead>
+
+     <tr>
+
+      <th>ID</th>
+
+      <th>Nombre</th>
+
+      <th>Descripción larga</th>
+
+      <th>Fecha</th>
+
+      <th>Estado</th>
+
+     </tr>
+
+    </thead>
+
+    <tbody>
+
+     <tr>
+
+      <td>1</td>
+
+      <td>Proyecto A</td>
+
+      <td>Descripción muy larga que podría necesitar scroll horizontal para verse completa en móviles.</td>
+
+      <td>2025-10-01</td>
+
+      <td>En progreso</td>
+
+     </tr>
+
+     <tr>
+
+      <td>2</td>
+
+      <td>Proyecto B</td>
+
+      <td>Breve</td>
+
+      <td>2025-09-15</td>
+
+      <td>Completado</td>
+
+     </tr>
+
+    </tbody>
+
+   </table>
+
+  </div>
+
+ </section>
+
+
+
+ <section class="example">
+
+  <h2>4) Accesibilidad</h2>
+
+  <p>Buenas prácticas: añadir <code>&lt;caption&gt;</code>, usar <code>scope="col"</code> o <code>scope="row"</code> en <code>&lt;th&gt;</code> y asociar celdas con <code>headers</code> si la tabla es compleja.</p>
+
+
+
+  <table>
+
+   <caption>Empleados (con scope)</caption>
+
+   <thead>
+
+    <tr>
+
+     <th scope="col">#</th>
+
+     <th scope="col">Nombre</th>
+
+     <th scope="col">Departamento</th>
+
+    </tr>
+
+   </thead>
+
+   <tbody>
+
+    <tr>
+
+     <th scope="row">1</th>
+
+     <td>María García</td>
+
+     <td>Ventas</td>
+
+    </tr>
+
+    <tr>
+
+     <th scope="row">2</th>
+
+     <td>Juan Pérez</td>
+
+     <td>Marketing</td>
+
+    </tr>
+
+   </tbody>
+
+  </table>
+
+ </section>
+
+
+
+ <section class="example">
+
+  <h2>5) Tabla ordenable (JavaScript)</h2>
+
+  <p>Pequeño script para ordenar columnas al hacer clic en la cabecera. Funciona con texto y números simples.</p>
+
+
+
+  <table id="sortable">
+
+   <caption>Productos (clic en la cabecera para ordenar)</caption>
+
+   <thead>
+
+    <tr>
+
+     <th class="sortable">Producto</th>
+
+     <th class="sortable">Stock</th>
+
+     <th class="sortable">Precio</th>
+
+    </tr>
+
+   </thead>
+
+   <tbody>
+
+    <tr><td>Teclado</td><td>23</td><td>29.99</td></tr>
+
+    <tr><td>Monitor</td><td>8</td><td>159.50</td></tr>
+
+    <tr><td>Mouse</td><td>50</td><td>12.00</td></tr>
+
+   </tbody>
+
+  </table>
+
+
+
+  <script>
+
+   // Script sencillo: convierte tabla en ordenable por columnas
+
+   (function(){
+
+    const table = document.getElementById('sortable');
+
+    if(!table) return;
+
+    const ths = table.querySelectorAll('th.sortable');
+
+    ths.forEach((th, index)=>{
+
+     th.addEventListener('click', ()=>{
+
+      const tbody = table.tBodies[0];
+
+      const rows = Array.from(tbody.rows);
+
+      const currentSorted = table.querySelector('th.sorted-asc, th.sorted-desc');
+
+      let dir = 'asc';
+
+      if(currentSorted && currentSorted === th){
+
+       dir = currentSorted.classList.contains('sorted-asc') ? 'desc' : 'asc';
+
+      }
+
+      // limpiar clases
+
+      ths.forEach(x=>x.classList.remove('sorted-asc','sorted-desc'));
+
+      th.classList.add(dir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+
+
+
+      // detectar si la columna es numérica
+
+      const isNumeric = rows.every(r=>!isNaN(parseFloat(r.cells[index].innerText.replace(/[^0-9.-]+/g,''))));
+
+
+
+      rows.sort((a,b)=>{
+
+       let A = a.cells[index].innerText.trim();
+
+       let B = b.cells[index].innerText.trim();
+
+       if(isNumeric){
+
+        A = parseFloat(A.replace(/[^0-9.-]+/g,''));
+
+        B = parseFloat(B.replace(/[^0-9.-]+/g,''));
+
+       } else {
+
+        A = A.toLowerCase(); B = B.toLowerCase();
+
+       }
+
+       if(A < B) return dir==='asc'?-1:1;
+
+       if(A > B) return dir==='asc'?1:-1;
+
+       return 0;
+
+      });
+
+
+
+      // reinsertar filas ordenadas
+
+      rows.forEach(r=>tbody.appendChild(r));
+
+     });
+
+    });
+
+   })();
+
+  </script>
+
+ </section>
+
+
+
+ <section class="example">
+
+  <h2>Consejos rápidos</h2>
+
+  <ul>
+
+   <li>Usa <code>&lt;caption&gt;</code> para describir la tabla brevemente (útil para lectores de pantalla).</li>
+
+   <li>Prefiere <code>&lt;th scope="col"&gt;</code> en cabeceras de columna y <code>scope="row"</code> en cabeceras de fila.</li>
+
+   <li>Evita tablas para maquetar contenido: las tablas son para datos tabulares.</li>
+
+   <li>Haz tablas responsivas con <code>overflow:auto</code> o transformándolas en listas en móviles si es necesario.</li>
+
+  </ul>
+
+ </section>
+
+
+
+ <footer style="margin-top:18px;font-size:14px;color:#555">Si quieres, puedo generar ejemplos adicionales: exportable a CSV, paginación, filtros en JavaScript o una versión con Bootstrap/Tailwind. Dime cuál prefieres.</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+/* Estilos generales para que las tablas se vean bien */
+  body  {
+    font-family:system-ui,Segoe UI,Roboto,Arial;
+    line-height:1.5;
+    margin:24px;
+    color:#111
+}
+
+  h1,h2{
+    margin:12px 0
+}
+
+.example{
+    border:1px solid #e1e1e1;
+    padding:16px;
+    border-radius:8px;
+    margin-bottom:20px;
+    background:#fbfbfb
+}
+
+  table{
+    border-collapse:collapse;
+    width:100%;
+    max-width:100%;
+    margin-top:12px
+}
+
+  th,td{
+    border:1px solid #cfcfcf;
+    padding:8px;
+    text-align:left
+}
+
+  th{
+    background:#f0f0f8;
+    font-weight:700
+}
+
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-weight:600;
+    padding-bottom:6px
+}
+
+  /* Tabla responsive (envolver en .table-responsive) */
+
+  .table-responsive{
+    overflow:auto
+}
+
+  /* Pequeños estilos para la tabla ordenable */
+
+  th.sortable{
+    cursor:pointer;
+    user-select:none
+}
+
+  th.sortable:after{
+    content:' \2195';
+    font-weight:400;
+    color:#666;
+    padding-left:6px
+}
+
+  th.sorted-asc:after{
+    content:' \2191'
+}
+
+  th.sorted-desc:after{
+    content:' \2193'
+}
+
+  /* Mejor lectura en pantallas pequeñas */
+
+  @media (max-width:520px){
+
+   th,td{padding:6px;font-size:14px}
+
+  }
+
+  .imagen {
+    width: 500px;
+    transition: transform 0.3s ease;
+  }
